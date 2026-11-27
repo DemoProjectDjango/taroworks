@@ -246,7 +246,7 @@ npm run page:edit -- products "Add a short section listing the 5 most recent blo
 template engine syntax and the context variables available to that file
 (collections, `content/data/` files and partials are read from the site as it
 is, so new ones reach the prompt automatically), and writes back the complete
-file. It refuses to write if Claude's reply was cut off at the token limit,
+file. A file over `PATCH_ABOVE` (24,000 characters, usually a page copied from a website) isn't written again: Claude replies with up to 40 FIND/REPLACE edits (`PATCH_OUTPUT`), applied in place by `applyPatchReply`, which asks once more for any whose FIND didn't match exactly once and then runs the same checks; rewriting 100 KB of HTML took minutes, most of a new account's free credits, and was cut off at the token limit. It refuses to write if Claude's reply was cut off at the token limit,
 looks truncated, drops a required frontmatter field, or has unbalanced
 `{{#if}}`/`{{#each}}` blocks.
 
