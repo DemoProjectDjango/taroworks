@@ -170,8 +170,12 @@ build time.
    and any collection loops, written as HTML with any Tailwind utilities, plus
    its own `<style>` and `<script>` when it needs them. There is no design
    system or component layer; a new page matches the look of the pages the
-   site already has (`styleReference`, which shows Claude the homepage or the
-   latest designed page). `scripts/lib/scaffold-templates.js` has the
+   site already has (`styleReference`: the homepage when it states an art
+   direction (`<!-- Direction: … -->`, its first line after a redesign) or was
+   copied, else a copied page, a page with a direction, the homepage or the
+   latest designed page). A direction is passed on as THE SITE'S ART DIRECTION,
+   which every page and the header and footer follow; a copied look makes new
+   pages reuse the copied stylesheet, wrapper and `imp-` class patterns. `scripts/lib/scaffold-templates.js` has the
    starting bodies. Everything written must work from 360px wide up: mobile
    first, columns only from `md:` or `lg:` up, no fixed pixel widths.
    `scripts/lib/design-rules.js` holds the design brief (`DESIGN_RULES`), and

@@ -47,7 +47,7 @@ THE HEADER MUST
 
 THE FOOTER MUST
 - Be one <footer data-designed="claude" …> element.
-- Show the logo the same way, with nav.appearance.footer.logoOnLight or logoOnDark.
+- Show the logo the same way, with nav.appearance.footer.logoOnLight or logoOnDark. When the site has an uploaded logo but no separate one for dark backgrounds (hasDarkLogo false), the logo is made for light backgrounds: don't put it on a dark or brand-coloured footer, where it can't be read. Make the footer light, or set the logo on a light panel of its own.
 - Show the tagline and contact details only when the owner wants them: {{# if nav.appearance.footer.showTagline }}{{# if site.footerTagline }}…{{ site.footerTagline }}…{{/ if }}{{/ if }} and {{# if nav.appearance.footer.showContact }}…{{# if site.contact.email }}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{{/ if }}…{{/ if }}.
 - Show every column: {{# each nav.footer }}…{{ title }}…{{# each links }}<a href="{{ url }}"{{# if external }} target="_blank" rel="noopener"{{/ if }}>{{ label }}</a>{{/ each }}…{{/ each }}.
 - Show the legal links: {{# each nav.legal }}<a href="{{ url }}">{{ label }}</a>{{/ each }}.
@@ -90,6 +90,7 @@ export function chromeData() {
       siteName: site.name,
       logoText: site.brand?.logoText,
       hasUploadedLogo: Boolean(site.brand?.logo),
+      hasDarkLogo: Boolean(site.brand?.logoDark),
       menu: nav.header.items.map((item) => ({ label: item.label, url: item.url || null, children: (item.children || []).map((c) => c.label) })),
       button: nav.header.cta || null,
       footerColumns: nav.footer.map((column) => ({ title: column.title, links: column.links.length })),

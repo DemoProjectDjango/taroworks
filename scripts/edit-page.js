@@ -2106,6 +2106,7 @@ Look at it the way a demanding senior designer would before showing it to the cl
 - Hierarchy and type: a confident heading scale, readable text, nothing too small, too faint or too crowded.
 - Spacing and alignment: even rhythm between sections, consistent gutters, nothing cramped or floating in empty space.
 - Variety: does each section have its own layout, or does the page repeat itself or look like a generic template?
+- Distinctiveness: would a visitor think "this was made for this business", or "an AI made this"? Check it against the DESIGN brief's list of generic-AI looks (a dark hero with floating cards, bento grids, rows of three icon cards in tinted squares, dot or grid patterns, glow blobs, glass panels, gradient text, pill badges, stats nobody gave you, reveal animations everywhere). Replace any of them with something built from this business's own brand, photographs and content, in the page's stated direction (its <!-- Direction: … --> line), and make sure it has one signature element only this business could have.
 - Colour, depth and contrast: does it feel finished and polished, with enough contrast everywhere?
 - Images: well sized and cropped, placed where they help.
 - Anything broken: overlapping or cut-off text, horizontal scrolling, invisible text, awkward wrapping, squashed columns or misaligned grids, especially on the phone.
