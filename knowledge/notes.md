@@ -24,3 +24,11 @@ appear on the site belong in site.config.json or content/data/, not here.
 ## Avoid
 
 <!-- e.g. - Don't mention pricing on service pages. -->
+
+## Site profile
+
+<!-- Written by the setup questions. Change anything here and the AI follows it from then on. -->
+- Kind of website: Other business
+- Pages: Home (/)
+- Pages I may want later: About us (/about.html): The business's story and the people behind it.; Services (/services.html): What the business offers, in plain words.; Contact (/contact.html): How to get in touch and where to find the business.; Privacy policy (/privacy.html): How information sent through the site is used.
+- Still to ask me: What do you offer?; How can customers reach you?; What should it look and feel like?; Your story and where else to find you

@@ -11,10 +11,10 @@
   "themeColor": "#FFFFFF",
   "brand": {
     "logoText": "TaroWorks",
-    "logo": "",
+    "logo": "/assets/img/copied/taroworks.org/taroworks-logo-nav-final-441f5465.png",
     "logoDark": "",
-    "logoMark": "/assets/img/logo-mark.svg",
-    "favicon": "",
+    "logoMark": "/assets/img/brand/mark.svg",
+    "favicon": "/assets/img/brand/mark.svg",
     "defaultOgImage": "/assets/img/og-default.svg"
   },
   "contact": {

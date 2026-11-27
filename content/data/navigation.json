@@ -3,62 +3,289 @@
   "header": {
     "items": [
       {
-        "label": "Blog",
-        "url": "/blog.html"
+        "label": "Solutions",
+        "url": "https://taroworks.org/industry-solutions/",
+        "children": [
+          {
+            "label": "Features",
+            "url": "https://taroworks.org/features/"
+          },
+          {
+            "label": "Mobile Data Collection",
+            "url": "https://taroworks.org/mobile-data-collection/"
+          },
+          {
+            "label": "Offline CRM",
+            "url": "https://taroworks.org/offline-crm/"
+          },
+          {
+            "label": "Mobile Inventory",
+            "url": "https://taroworks.org/mobile-inventory/"
+          },
+          {
+            "label": "Location Mapping",
+            "url": "https://taroworks.org/location-mapping/"
+          },
+          {
+            "label": "Mobile Money Integration",
+            "url": "https://taroworks.org/mobile-money-integration/"
+          },
+          {
+            "label": "App Builder",
+            "url": "https://taroworks.org/app-builder/"
+          },
+          {
+            "label": "Impact M & E",
+            "url": "https://taroworks.org/impact-m-e/"
+          },
+          {
+            "label": "Salesforce Integration",
+            "url": "https://taroworks.org/salesforce-offline/"
+          },
+          {
+            "label": "View all features",
+            "url": "https://taroworks.org/features/"
+          },
+          {
+            "label": "By Industry",
+            "url": "https://taroworks.org/industry-solutions/"
+          },
+          {
+            "label": "Agriculture",
+            "url": "https://taroworks.org/agriculture/"
+          },
+          {
+            "label": "Clean Tech",
+            "url": "https://taroworks.org/clean-tech/"
+          },
+          {
+            "label": "Education",
+            "url": "https://taroworks.org/education/"
+          },
+          {
+            "label": "Healthcare",
+            "url": "https://taroworks.org/healthcare/"
+          },
+          {
+            "label": "Construction",
+            "url": "https://taroworks.org/construction/"
+          },
+          {
+            "label": "Small Enterprises",
+            "url": "https://taroworks.org/enterprises/"
+          },
+          {
+            "label": "WASH",
+            "url": "https://taroworks.org/wash/"
+          },
+          {
+            "label": "View all industries",
+            "url": "https://taroworks.org/industry-solutions/"
+          },
+          {
+            "label": "TaroWorks Enterprise",
+            "url": "https://taroworks.org/mobile-inventory/"
+          }
+        ]
+      },
+      {
+        "label": "Pricing",
+        "url": "https://taroworks.org/pricing/"
+      },
+      {
+        "label": "Clients",
+        "url": "https://taroworks.org/clients/",
+        "children": [
+          {
+            "label": "View All Clients",
+            "url": "https://taroworks.org/clients/"
+          },
+          {
+            "label": "Case Studies",
+            "url": "https://taroworks.org/case-studies/"
+          }
+        ]
       },
       {
         "label": "About",
-        "url": "/about.html"
+        "url": "https://taroworks.org/about/",
+        "children": [
+          {
+            "label": "About TaroWorks",
+            "url": "https://taroworks.org/about/"
+          },
+          {
+            "label": "Team",
+            "url": "https://taroworks.org/team/"
+          },
+          {
+            "label": "Join Our Team",
+            "url": "https://taroworks.org/join-our-team/"
+          }
+        ]
+      },
+      {
+        "label": "Blog",
+        "url": "https://taroworks.org/blog/"
       }
     ],
     "cta": {
-      "label": "Contact us",
-      "url": "/contact.html"
+      "label": "Schedule a Consultation",
+      "url": "https://taroworks.org/contact-us/"
     }
   },
   "footer": [
     {
-      "title": "Pages",
+      "title": "Solutions by feature",
       "links": [
         {
-          "label": "About",
-          "url": "/about.html"
+          "label": "Offline CRM",
+          "url": "https://taroworks.org/offline-crm/"
         },
         {
-          "label": "Blog",
-          "url": "/blog.html"
+          "label": "TaroWorks Enterprise: Mobile Inventory Management System",
+          "url": "https://taroworks.org/mobile-inventory/"
         },
         {
-          "label": "Contact",
-          "url": "/contact.html"
+          "label": "Mobile Data Collection",
+          "url": "https://taroworks.org/mobile-data-collection/"
+        },
+        {
+          "label": "Location Mapping",
+          "url": "https://taroworks.org/location-mapping/"
+        },
+        {
+          "label": "Mobile Money Integration",
+          "url": "https://taroworks.org/mobile-money-integration/"
+        },
+        {
+          "label": "Impact M & E",
+          "url": "https://taroworks.org/impact-m-e/"
+        },
+        {
+          "label": "Salesforce Integration",
+          "url": "https://taroworks.org/salesforce-offline/"
+        }
+      ]
+    },
+    {
+      "title": "Solutions by industry",
+      "links": [
+        {
+          "label": "Agriculture",
+          "url": "https://taroworks.org/agriculture/"
+        },
+        {
+          "label": "Clean Tech",
+          "url": "https://taroworks.org/clean-tech/"
+        },
+        {
+          "label": "Education",
+          "url": "https://taroworks.org/education/"
+        },
+        {
+          "label": "Healthcare",
+          "url": "https://taroworks.org/healthcare/"
+        },
+        {
+          "label": "Construction",
+          "url": "https://taroworks.org/construction/"
+        },
+        {
+          "label": "Small Enterprises",
+          "url": "https://taroworks.org/enterprises/"
+        },
+        {
+          "label": "WASH",
+          "url": "https://taroworks.org/wash/"
+        }
+      ]
+    },
+    {
+      "title": "Support center",
+      "links": [
+        {
+          "label": "Contact Us",
+          "url": "https://taroworks.org/contact-us/"
+        },
+        {
+          "label": "Installs & Upgrades",
+          "url": "https://taroworks.zendesk.com/hc/en-us/categories/201141036-Installations-Upgrades"
+        },
+        {
+          "label": "User's Guide",
+          "url": "https://taroworks.zendesk.com/hc/en-us/categories/200014340-User-s-Guide"
+        },
+        {
+          "label": "Troubleshooting",
+          "url": "https://taroworks.zendesk.com/hc/en-us/categories/200117634-Troubleshooting"
+        },
+        {
+          "label": "Partner's Corner",
+          "url": "https://taroworks.zendesk.com/hc/en-us/categories/201141026-Partner-s-Corner"
+        },
+        {
+          "label": "Tech FAQ's",
+          "url": "https://taroworks.zendesk.com/hc/en-us/categories/115000596946-FAQ-s"
+        },
+        {
+          "label": "TaroWorks Salesforce Community",
+          "url": "https://powerofus.force.com/_ui/core/chatter/groups/GroupProfilePage?g=0F980000000Le0T"
+        }
+      ]
+    },
+    {
+      "title": "Learn more",
+      "links": [
+        {
+          "label": "Careers",
+          "url": "https://taroworks.org/join-our-team/"
+        },
+        {
+          "label": "Case Studies",
+          "url": "https://taroworks.org/case-studies/"
+        },
+        {
+          "label": "Pricing",
+          "url": "https://taroworks.org/pricing/"
+        },
+        {
+          "label": "Professional Services",
+          "url": "https://taroworks.org/pricing/#prof-services"
+        },
+        {
+          "label": "General FAQ",
+          "url": "https://taroworks.org/pricing/#faq"
+        },
+        {
+          "label": "Webinars",
+          "url": "https://taroworks.org/tags/?tag=Webinar"
+        },
+        {
+          "label": "Privacy Policy",
+          "url": "https://taroworks.org/privacy-policy/"
         }
       ]
     }
   ],
-  "legal": [
-    {
-      "label": "Privacy",
-      "url": "/privacy.html"
-    },
-    {
-      "label": "Terms",
-      "url": "/terms.html"
-    }
-  ],
+  "legal": [],
   "appearance": {
     "header": {
       "theme": "light",
       "layout": "right",
       "sticky": true,
       "style": "floating",
+      "transparent": false,
       "shrink": true
     },
     "footer": {
       "theme": "dark",
+      "layout": "columns",
       "showTagline": true,
       "showContact": true,
-      "copyright": "",
-      "showSocial": true
+      "showSocial": true,
+      "copyright": ""
     }
-  }
+  },
+  "copiedMenu": "1939d6a4fe"
 }
