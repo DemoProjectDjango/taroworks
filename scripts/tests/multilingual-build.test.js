@@ -59,7 +59,7 @@ describe('a multilingual site', () => {
       assert.match(html, /<link rel="alternate" hreflang="fr" href="https:\/\/example.com\/fr\/about.html">/);
       assert.match(html, /hreflang="x-default" href="https:\/\/example.com\/about.html"/);
     }
-    assert.doesNotMatch(read(dir, 'dist/contact.html'), /hreflang/, 'a page in one language has none');
+    assert.doesNotMatch(read(dir, 'dist/contact.html'), /<link rel="alternate" hreflang/, 'a page in one language has none');
   });
 
   test('shows a language switcher marking the current language', () => {
@@ -69,7 +69,11 @@ describe('a multilingual site', () => {
     assert.match(fr, /<a href="\/about.html" hreflang="en" lang="en" class/);
     assert.match(fr, />Français</);
     assert.match(fr, /<summary[^>]*aria-label="Choose a language">[\s\S]*?<span lang="fr">Français<\/span>/, 'a dropdown showing the current language');
-    assert.doesNotMatch(read(dir, 'dist/contact.html'), /data-language-switcher/);
+    // Contact has no French version: French leads to the French homepage, and Google hears of no alternate.
+    const contact = read(dir, 'dist/contact.html');
+    assert.match(contact, /data-language-switcher/);
+    assert.match(contact, /<a href="\/fr\/" hreflang="fr" lang="fr"/);
+    assert.doesNotMatch(contact, /<link rel="alternate" hreflang/);
   });
 
   test("menus on a translated page use that language's wording from menu.json, where there is some", () => {
