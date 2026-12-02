@@ -7,13 +7,29 @@ import {
   languageSwitcher,
   localiseNav,
   menuLabels,
+  mergeData,
   siteLanguages,
   sourceHash,
   sourceOfTranslation,
   translatedUrl,
   translationPath,
 } from '../lib/i18n.js';
-import { finishTranslation, menuProblems, translationProblems } from '../lib/translate-rules.js';
+import { dataProblems, finishTranslation, menuProblems, translationProblems } from '../lib/translate-rules.js';
+
+test('translated shared wording keeps the shape, addresses and template tags', () => {
+  const source = JSON.stringify({ intro: 'Hello {{ site.name }}', items: [{ title: 'Tickets', url: '/visit.html', image: 'hall.jpg', email: 'a@b.co', n: 3 }] });
+  const good = JSON.stringify({ intro: 'Bonjour {{ site.name }}', items: [{ title: 'Billets', url: '/visit.html', image: 'hall.jpg', email: 'a@b.co', n: 3 }] });
+  assert.deepEqual(dataProblems(source, good).problems, []);
+  const bad = (change) => dataProblems(source, JSON.stringify(change(JSON.parse(good)))).problems.join(' ');
+  assert.match(bad((d) => ((d.items[0].url = '/visite.html'), d)), /address or code/);
+  assert.match(bad((d) => ((d.items[0].image = 'salle.jpg'), d)), /address or code/);
+  assert.match(bad((d) => ((d.items[0].n = 4), d)), /must stay 3/);
+  assert.match(bad((d) => ((d.intro = 'Bonjour'), d)), /template tags/);
+  assert.match(bad((d) => ((d.items = []), d)), /0 items instead of 1/);
+  assert.match(bad((d) => ((d.extra = 'x'), d)), /keys the original doesn't/);
+  assert.match(bad((d) => (delete d.intro, d)), /"intro" is missing/);
+  assert.match(dataProblems(source, 'not json').problems[0], /not valid JSON/);
+});
 import { parseFrontmatter } from '../lib/markdown.js';
 
 test('reads the site languages, dropping bad, repeated and primary codes', () => {
@@ -106,22 +122,25 @@ test("a menu reply is used only when it translates every label, plainly", () => 
   assert.match(menuProblems(labels, '["About"]').problems[0], /not a JSON object/);
 });
 
-test('the language dropdown is on every page, leading to the best page each language has', () => {
-  const languages = siteLanguages({ language: 'en', languages: ['fr', 'bn', 'de'] });
-  const translations = [
-    { url: '/fr/contact.html', lang: 'fr', translationOf: '/contact.html' },
-    { url: '/fr/', lang: 'fr', translationOf: '/' },
-    { url: '/bn/contact.html', lang: 'bn', translationOf: '/contact.html' },
-  ];
-  const links = languageSwitcher(languages, translations);
-  const about = links({ url: '/about.html', lang: 'en' });
-  assert.deepEqual(about.map((l) => [l.code, l.url]), [['en', '/about.html'], ['fr', '/fr/'], ['bn', '/bn/contact.html']], 'fr: its homepage; bn: its only page; de: nothing yet, left out');
-  assert.equal(about.find((l) => l.current).code, 'en');
-  const bnContact = links({ url: '/bn/contact.html', lang: 'bn', translationOf: '/contact.html' });
-  assert.deepEqual(bnContact.map((l) => l.url), ['/contact.html', '/fr/contact.html', '/bn/contact.html']);
-  assert.equal(bnContact.find((l) => l.current).code, 'bn');
-  assert.equal(languageSwitcher(siteLanguages({ language: 'en', languages: ['fr'] }), [])({ url: '/', lang: 'en' }), null, 'no French page at all: no dropdown');
-  assert.equal(languageSwitcher(siteLanguages({ language: 'en' }), [])({ url: '/', lang: 'en' }), null);
+test('the language dropdown lists every language shown, each leading to the same page in it', () => {
+  const links = languageSwitcher(siteLanguages({ language: 'en', languages: ['fr', 'bn'] }));
+  assert.deepEqual(links({ url: '/about.html', lang: 'en' }).map((l) => [l.code, l.url, l.current]), [['en', '/about.html', true], ['fr', '/fr/about.html', false], ['bn', '/bn/about.html', false]]);
+  assert.deepEqual(links({ url: '/bn/', lang: 'bn', translationOf: '/' }).map((l) => [l.code, l.url, l.current]), [['en', '/', false], ['fr', '/fr/', false], ['bn', '/bn/', true]]);
+  assert.equal(languageSwitcher(siteLanguages({ language: 'en' }))({ url: '/', lang: 'en' }), null, 'one language: no dropdown');
+});
+
+test("a hidden language stays the site's but is only built for previews", () => {
+  const site = { language: 'en', languages: [{ code: 'fr' }, { code: 'bn', hidden: true }] };
+  assert.deepEqual(siteLanguages(site).others.map((l) => l.code), ['fr']);
+  assert.deepEqual(siteLanguages(site, { includeHidden: true }).others.map((l) => [l.code, l.hidden]), [['fr', false], ['bn', true]]);
+  assert.equal(siteLanguages({ language: 'en', languages: [{ code: 'bn', hidden: true }] }).multilingual, false, 'only hidden languages: none shown');
+});
+
+test('translated shared wording replaces strings only where it fits', () => {
+  const base = { intro: 'Hello', email: 'a@b.c', items: [{ title: 'One', n: 1 }, { title: 'Two', n: 2 }], nested: { label: 'Go' } };
+  const over = { intro: 'Bonjour', items: [{ title: 'Un', n: 99 }], nested: 'oops', extra: 'x' };
+  assert.deepEqual(mergeData(base, over), { intro: 'Bonjour', email: 'a@b.c', items: [{ title: 'Un', n: 1 }, { title: 'Two', n: 2 }], nested: { label: 'Go' } });
+  assert.deepEqual(mergeData(base, undefined), base);
 });
 
 test('alternates only for pages in more than one language, in the site order', () => {
