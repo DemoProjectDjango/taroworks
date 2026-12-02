@@ -19,7 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadSite, readJson, ROOT } from './lib/content.js';
-import { dataPath, dataSourcesPath, isLanguageCode, languageName, menuLabels, menuPath, siteLanguages, sourceHash, translationPath, translationStatus } from './lib/i18n.js';
+import { dataPath, dataSourcesPath, isLanguageCode, languageMenuSettings, languageName, menuLabels, menuPath, siteLanguages, sourceHash, translationPath, translationStatus } from './lib/i18n.js';
 import { dataProblems, dataPrompts, finishTranslation, menuProblems, menuPrompts, translationPrompts, translationProblems } from './lib/translate-rules.js';
 import { requestClaude, stripFence } from './lib/claude-writer.js';
 import { recordWork, withKnowledge } from './lib/knowledge.js';
@@ -82,12 +82,27 @@ function setHidden(code, hidden) {
   console.log(hidden ? `\n  ${code} is hidden from visitors. Its translations are kept, and previews still show it.\n` : `\n  ${code} is shown to visitors.\n`);
 }
 
+/** The language menu's settings (site.config.json → languageMenu): --menu=on|off shows the dropdown or leaves it out, --remember=on|off keeps a visitor's choice while their tab is open. */
+function setMenu() {
+  const config = readJson(CONFIG);
+  const menu = { ...languageMenuSettings(config) };
+  for (const [flag, key] of [['menu', 'show'], ['remember', 'remember']]) {
+    const value = option(flag);
+    if (value === undefined) continue;
+    if (value !== 'on' && value !== 'off') fail(`--${flag} takes on or off.`);
+    menu[key] = value === 'on';
+  }
+  config.languageMenu = menu;
+  writeConfig(config);
+  console.log(`\n  Language menu: ${menu.show ? 'shown on every page' : 'not shown'}; ${menu.remember ? 'remembers' : "doesn't remember"} a visitor's choice while their tab is open.\n`);
+}
+
 /* ------------------------------------------------------------ status */
 
 const readSource = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 function status(model) {
-  const report = { primary: model.languages.primary, languages: translationStatus(model, readSource), orphans: model.orphanTranslations };
+  const report = { primary: model.languages.primary, menu: languageMenuSettings(model.site), languages: translationStatus(model, readSource), orphans: model.orphanTranslations };
   const json = option('json');
   if (json) {
     const target = path.resolve(ROOT, json);
@@ -282,6 +297,7 @@ if (option('add')) addLanguage(option('add').trim());
 else if (option('remove')) removeLanguage(option('remove').trim());
 else if (option('show')) setHidden(option('show').trim(), false);
 else if (option('hide')) setHidden(option('hide').trim(), true);
+else if (option('menu') || option('remember')) setMenu();
 else {
   const model = loadSite({ includeDrafts: true, includeFuture: true });
   if (has('status') || !positional.length) status(model);
