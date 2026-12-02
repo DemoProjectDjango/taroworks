@@ -71,6 +71,7 @@ npm run seo:claude -- --all ["<direction>"]        # every page without its own 
 npm run seo:report                                 # seo-report.html (gitignored): every page as a search result
 npm run translate -- --add=fr [--label="Français"]  # add a language to site.config.json (--remove=fr stops building it)
 npm run translate -- --hide=fr / --show=fr          # keep a language but show it only in previews, or to visitors again
+npm run translate -- --menu=on|off --remember=on|off  # the language dropdown on every page, and keeping a visitor's choice for their tab
 npm run translate -- fr [--update]                 # Claude translates every page, menu label and content/data file missing in fr (--update: outdated ones too)
 npm run translate -- fr <page>                     # one page; npm run translate:preview prints, writes nothing
 npm run translate:status                           # every page's state per language (--json=<file> for the web app)
@@ -105,7 +106,7 @@ language with `hidden: true` keeps its files and is translated but built only fo
 `content/translations/<code>/data/<name>.json`, merged over the file for that language's pages
 (`mergeData`: strings only, where the shape matches), with each source file's hash in
 `data/_sources.json`; `dataProblems` refuses a reply that changes keys, lists, numbers, addresses or
-template tags. A site without `languages` builds exactly as before. Claude's translation must keep every
+template tags. `site.config.json` → `languageMenu` (`languageMenuSettings`): `show` (default on) leaves the dropdown out when false, every language's pages still built; `remember` (default off) puts `data-remember` on it, and `site.js` then keeps the language a visitor picks in `sessionStorage` (`twinstack-language`) and moves a page in another language to that one, until the tab closes. A site without `languages` builds exactly as before. Claude's translation must keep every
 HTML element, template tag and link of the page (`translationProblems`); it gets one correction and
 is never written while it fails. `check.js` warns about a translation with no page, and the SEO
 audit compares titles only within a language. The Twinstack web app's Languages tool runs these

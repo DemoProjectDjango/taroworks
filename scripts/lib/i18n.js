@@ -183,6 +183,17 @@ export function languageSwitcher(languages) {
   };
 }
 
+/**
+ * How the language menu behaves, from site.config.json → languageMenu: `show` (default true) puts
+ * the dropdown at the top of every page of a multilingual site, false leaves it out (the pages in
+ * each language are still built); `remember` (default false) keeps a visitor in the language they
+ * picked for as long as their tab is open (sessionStorage, in assets/js/site.js).
+ */
+export function languageMenuSettings(site = {}) {
+  const menu = site.languageMenu && typeof site.languageMenu === 'object' ? site.languageMenu : {};
+  return { show: menu.show !== false, remember: menu.remember === true };
+}
+
 /** Where a language's version of a content/data file lives: content/translations/<code>/data/<name>.json. */
 export const dataPath = (code, name) => `${TRANSLATIONS_DIR}/${code}/data/${name}.json`;
 

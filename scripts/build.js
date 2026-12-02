@@ -18,7 +18,7 @@ import { buildJsonLd } from './lib/schema.js';
 import { pageSeo, seoSettings } from './lib/seo.js';
 import { buildCss } from './lib/css.js';
 import { visibleText } from './lib/agent-index.js';
-import { languageSwitcher, localiseNav, mergeData, translatedUrl } from './lib/i18n.js';
+import { languageMenuSettings, languageSwitcher, localiseNav, mergeData, translatedUrl } from './lib/i18n.js';
 
 const argv = process.argv.slice(2);
 const args = new Set(argv);
@@ -249,6 +249,8 @@ function build() {
 
   // The language dropdown's links: on every page of a multilingual site (lib/i18n.js).
   const switcherLinks = languageSwitcher(languages);
+  // Whether the dropdown is shown at all, and whether it remembers a visitor's choice (site.config.json → languageMenu).
+  const languageMenu = languageMenuSettings(site);
 
   // GitHub Pages serves 404.html for any address the site doesn't have. A site may write its own
   // page at /404.html; otherwise this one is built, from templates/partials/not-found.html. It's
@@ -281,7 +283,8 @@ function build() {
     // A page not translated yet shows its own words: its lang is theirs.
     page.lang = entry.contentLang || entry.lang || languages.primary.code;
     page.locale = entry.locale || site.locale;
-    page.languageLinks = entry.notFound ? null : switcherLinks(entry);
+    page.languageLinks = entry.notFound || !languageMenu.show ? null : switcherLinks(entry);
+    page.languageRemember = languageMenu.remember;
     const here = localised.get(entry.lang);
     const pageNav = here?.nav ?? nav;
     const pageLists = here?.lists ?? lists;

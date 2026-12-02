@@ -187,6 +187,34 @@ describe('shared wording and hidden languages', () => {
   });
 });
 
+describe('the language menu settings', () => {
+  test('menu off: no dropdown on any page, the pages in each language still built; on with remember: marked for site.js', () => {
+    const files = { ...FILES, 'content/translations/fr/pages/about.md': page('title: À propos\ndescription: Qui nous sommes et comment nous faisons notre pain.', '<h1>À propos</h1>') };
+    const dir = makeSite(files, { config: { language: 'en', languages: [{ code: 'fr' }] } });
+    try {
+      // The default: shown everywhere, not remembering.
+      assert.equal(run(dir, 'build.js').status, 0);
+      assert.match(read(dir, 'dist/index.html'), /<div data-language-switcher class=/);
+      assert.match(run(dir, 'translate.js', ['--status', '--json=.git-status.json']).out, /Site language/);
+      assert.deepEqual(JSON.parse(read(dir, '.git-status.json')).menu, { show: true, remember: false });
+
+      assert.equal(run(dir, 'translate.js', ['--menu=off']).status, 0);
+      assert.deepEqual(JSON.parse(read(dir, 'site.config.json')).languageMenu, { show: false, remember: false });
+      assert.equal(run(dir, 'build.js').status, 0);
+      for (const file of ['dist/index.html', 'dist/about.html', 'dist/fr/about.html', 'dist/fr/index.html']) assert.doesNotMatch(read(dir, file), /data-language-switcher/, file);
+      assert.match(read(dir, 'dist/fr/about.html'), /<h1>À propos<\/h1>/, 'the French pages are still there');
+      assert.match(read(dir, 'dist/about.html'), /<link rel="alternate" hreflang="fr"/, 'and still told to search engines');
+
+      assert.equal(run(dir, 'translate.js', ['--menu=on', '--remember=on']).status, 0);
+      assert.equal(run(dir, 'build.js').status, 0);
+      assert.match(read(dir, 'dist/contact.html'), /<div data-language-switcher data-remember class=/);
+      assert.notEqual(run(dir, 'translate.js', ['--menu=maybe']).status, 0, 'on or off only');
+    } finally {
+      removeSite(dir);
+    }
+  });
+});
+
 describe('a site in one language', () => {
   test('builds as before: no hreflang, no switcher, no lang in the search index', () => {
     const dir = makeSite(FILES);
