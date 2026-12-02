@@ -92,8 +92,9 @@ build points menu links, listings, `pageUrls` and the page's own `href`s at that
 pages where they exist (`localiseNav`, `localiseLinks`) and takes menu wording from
 `content/translations/<code>/menu.json`; `base.html` sets `lang`, `og:locale` and hreflang links
 (x-default: the site's language) and shows `templates/partials/language-switcher.html` (a
-`<details>` dropdown; `site.js` closes it on Esc or a click outside) only on pages in more than one
-language. A site without `languages` builds exactly as before. Claude's translation must keep every
+`<details>` dropdown; `site.js` closes it on Esc or a click outside) on every page of a multilingual
+site (`languageSwitcher`: a language the page isn't translated into links to that language's
+homepage, else its first translated page, else is left out; hreflang lists only real translations). A site without `languages` builds exactly as before. Claude's translation must keep every
 HTML element, template tag and link of the page (`translationProblems`); it gets one correction and
 is never written while it fails. `check.js` warns about a translation with no page, and the SEO
 audit compares titles only within a language. The Twinstack web app's Languages tool runs these

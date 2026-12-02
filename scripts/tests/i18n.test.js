@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {
   alternatesByUrl,
   isLanguageCode,
+  languageSwitcher,
   localiseNav,
   menuLabels,
   siteLanguages,
@@ -103,6 +104,24 @@ test("a menu reply is used only when it translates every label, plainly", () => 
   assert.match(menuProblems(labels, `{"About":"${'a'.repeat(200)}","Contact":"x"}`).problems[0], /too long/);
   assert.match(menuProblems(labels, 'Sure! Here you go').problems[0], /not a JSON object/);
   assert.match(menuProblems(labels, '["About"]').problems[0], /not a JSON object/);
+});
+
+test('the language dropdown is on every page, leading to the best page each language has', () => {
+  const languages = siteLanguages({ language: 'en', languages: ['fr', 'bn', 'de'] });
+  const translations = [
+    { url: '/fr/contact.html', lang: 'fr', translationOf: '/contact.html' },
+    { url: '/fr/', lang: 'fr', translationOf: '/' },
+    { url: '/bn/contact.html', lang: 'bn', translationOf: '/contact.html' },
+  ];
+  const links = languageSwitcher(languages, translations);
+  const about = links({ url: '/about.html', lang: 'en' });
+  assert.deepEqual(about.map((l) => [l.code, l.url]), [['en', '/about.html'], ['fr', '/fr/'], ['bn', '/bn/contact.html']], 'fr: its homepage; bn: its only page; de: nothing yet, left out');
+  assert.equal(about.find((l) => l.current).code, 'en');
+  const bnContact = links({ url: '/bn/contact.html', lang: 'bn', translationOf: '/contact.html' });
+  assert.deepEqual(bnContact.map((l) => l.url), ['/contact.html', '/fr/contact.html', '/bn/contact.html']);
+  assert.equal(bnContact.find((l) => l.current).code, 'bn');
+  assert.equal(languageSwitcher(siteLanguages({ language: 'en', languages: ['fr'] }), [])({ url: '/', lang: 'en' }), null, 'no French page at all: no dropdown');
+  assert.equal(languageSwitcher(siteLanguages({ language: 'en' }), [])({ url: '/', lang: 'en' }), null);
 });
 
 test('alternates only for pages in more than one language, in the site order', () => {

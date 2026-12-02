@@ -158,6 +158,37 @@ export function alternatesByUrl(entries, languages) {
 }
 
 /**
+ * The language dropdown's links for every page of a multilingual site, unlike hreflang (which
+ * lists only real translations): `switcherLinks(entry)` gives [{ code, label, url, current,
+ * ariaCurrent }] in the site's language order. A language the page isn't translated into yet
+ * links to that language's homepage, or while that isn't translated, to its first translated
+ * page; a language with no translated page at all is left out. Null when fewer than two remain
+ * (a site in one language never shows the dropdown).
+ */
+export function languageSwitcher(languages, translations) {
+  if (!languages.multilingual) return () => null;
+  const exact = new Map(translations.map((t) => [`${t.lang}|${t.translationOf}`, t.url]));
+  const fallback = new Map();
+  for (const language of languages.others) {
+    const own = translations.filter((t) => t.lang === language.code);
+    const home = own.find((t) => t.translationOf === '/');
+    if (own.length) fallback.set(language.code, (home ?? own[0]).url);
+  }
+  return (entry) => {
+    const original = entry.translationOf || entry.url;
+    const current = entry.lang || languages.primary.code;
+    const links = [];
+    for (const language of languages.all) {
+      const url = language.code === languages.primary.code ? original : exact.get(`${language.code}|${original}`) ?? fallback.get(language.code);
+      if (!url) continue;
+      const here = language.code === current;
+      links.push({ code: language.code, label: language.label, url, current: here, ariaCurrent: here ? ' aria-current="true"' : '' });
+    }
+    return links.length > 1 ? links : null;
+  };
+}
+
+/**
  * Each language's translation status for every page: { code, label, pages: [{ file, url, title,
  * translation, status }] } with status "translated", "outdated" (the page changed since) or
  * "missing". `readSource(file)` gives a page's file text, for its current hash.
