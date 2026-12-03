@@ -116,5 +116,11 @@
     "key": "cz93CfjQBYdjRaCHYBdw8zCO",
     "name": "Site helper",
     "greeting": "Hi! Can I help you find something?"
-  }
+  },
+  "languages": [
+    {
+      "code": "fr",
+      "label": "Français"
+    }
+  ]
 }
