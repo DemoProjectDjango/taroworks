@@ -110,5 +110,11 @@
       "0001-contact-phone-address-hours",
       "0002-footer-sitemap-link"
     ]
+  },
+  "agent": {
+    "endpoint": "https://api.twinstack.net/api/agent",
+    "key": "cz93CfjQBYdjRaCHYBdw8zCO",
+    "name": "Site helper",
+    "greeting": "Hi! Can I help you find something?"
   }
 }
